@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flake8-guard-empty-line"
+version = "0.1.0"
+description = "flake8 plugin + fixer enforcing an empty line after guard clauses (like RuboCop's Layout/EmptyLineAfterGuardClause)"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = ["flake8>=5"]
+classifiers = ["Framework :: Flake8"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.entry-points."flake8.extension"]
+GEL = "flake8_guard_empty_line:GuardClauseEmptyLineChecker"
+
+[project.scripts]
+guard-empty-line = "flake8_guard_empty_line.fixer:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

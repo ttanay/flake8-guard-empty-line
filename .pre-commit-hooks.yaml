@@ -1,0 +1,6 @@
+- id: guard-empty-line
+  name: guard-empty-line
+  description: Insert an empty line after guard clauses.
+  entry: guard-empty-line
+  language: python
+  types: [python]
